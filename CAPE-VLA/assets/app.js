@@ -23,29 +23,28 @@
   }
 
   // Active nav link highlight
-  const sections = ['method', 'results', 'analysis', 'real-world', 'citation']
+  const sections = ['top', 'method', 'results', 'analysis', 'real-world', 'citation']
     .map((id) => document.getElementById(id))
     .filter(Boolean);
   const navLinks = document.querySelectorAll('.nav-links a');
-  window.addEventListener(
-    'scroll',
-    () => {
-      const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 28;
-      let current = '';
-      if (atBottom && sections.length) {
-        current = sections[sections.length - 1].id;
-      } else {
-        const y = window.scrollY + 140;
-        for (const s of sections) {
-          if (s.offsetTop <= y) current = s.id;
-        }
+  function updateActiveNav() {
+    const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 28;
+    let current = '';
+    if (atBottom && sections.length) {
+      current = sections[sections.length - 1].id;
+    } else {
+      const y = window.scrollY + 140;
+      for (const s of sections) {
+        if (s.offsetTop <= y) current = s.id;
       }
-      navLinks.forEach((a) => {
-        a.classList.toggle('active', a.getAttribute('href') === '#' + current);
-      });
-    },
-    { passive: true }
-  );
+    }
+    navLinks.forEach((a) => {
+      a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+    });
+  }
+  window.addEventListener('scroll', updateActiveNav, { passive: true });
+  window.addEventListener('hashchange', updateActiveNav);
+  updateActiveNav();
 
   /* ---------- 2. Lightbox Zoom Dialog ---------- */
   const dialog = document.getElementById('img-dialog');
@@ -119,6 +118,7 @@
     document.getElementById('srct-desc').textContent = st.summary;
     document.getElementById('srct-severity').textContent = st.severity;
     document.getElementById('srct-eq').innerHTML = st.equation;
+    document.getElementById('srct-eq-explanation').innerHTML = st.equationExplanation;
     document.getElementById('srct-clean-tsr').textContent = st.cleanTsr.toFixed(1) + '%';
     document.getElementById('srct-atomic-tsr').textContent = st.atomicTsr.toFixed(1) + '%';
     document.getElementById('srct-atomic-note').textContent = st.atomicNote;

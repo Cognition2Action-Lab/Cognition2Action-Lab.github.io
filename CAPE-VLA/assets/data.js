@@ -69,6 +69,7 @@ window.CAPE_DATA = {
       atomicTsr: 55.4,
       atomicNote: 'AC-MCC clean-only baseline',
       equation: 'P<sub>I</sub> = δ<sub>id</sub>   (p = 0)',
+      equationExplanation: '<span class="math-term">δ<sub>id</sub></span> denotes the identity transform: it leaves each demonstration unchanged. Stage I therefore uses clean data only; <span class="math-term">p = 0</span> means no perturbation is added.',
       badge: 'Nominal Skill Acquisition'
     },
     {
@@ -85,6 +86,7 @@ window.CAPE_DATA = {
       atomicTsr: 79.8,
       atomicNote: 'Single-channel hardening',
       equation: 'P<sub>II−1</sub> = P<sub>atomic</sub>   (p = 1, q = 0)',
+      equationExplanation: 'Every training sample receives one perturbation channel: perturbations are always present (p = 1), with no channel composition (q = 0).',
       badge: 'Single-Channel Robustness'
     },
     {
@@ -101,6 +103,7 @@ window.CAPE_DATA = {
       atomicTsr: 86.2,
       atomicNote: 'End of Stage II checkpoint',
       equation: 'P<sub>II−2</sub> = 0.9·P<sub>2ch</sub> + 0.1·P<sub>3ch</sub>   (p = 1, q = 1)',
+      equationExplanation: 'Every sample is perturbed; 90% combine two channels and 10% combine all three.',
       badge: 'Multi-Channel Coupling'
     },
     {
@@ -117,6 +120,7 @@ window.CAPE_DATA = {
       atomicTsr: 86.0,
       atomicNote: 'Final CAPE-VLA checkpoint · Zero inference overhead',
       equation: 'P<sub>rec</sub> = 0.9·δ<sub>id</sub> + 0.1·P<sub>weak</sub>',
+      equationExplanation: 'Recovery training uses 90% unchanged clean demonstrations and 10% weak two-channel perturbations.',
       badge: 'Final Deployment Policy'
     }
   ],

@@ -6,7 +6,7 @@
   <title>CAPE-VLA · Correntropy-Based Progressive Robust Learning for Continuous-Action VLA Models</title>
   <meta name="description" content="CAPE-VLA combines Action-Chunk Maximum Correntropy Criterion (AC-MCC) with Structured Robust Curriculum Training (SRCT) to achieve robust continuous-action VLA policies with zero inference overhead." />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'" />
-  <link rel="stylesheet" href="assets/style.css?v=20261213-speed-logo-fix" />
+  <link rel="stylesheet" href="assets/style.css?v=20261213-nav-formula-copy" />
 </head>
 <body>
 
@@ -20,8 +20,8 @@
     <div class="nav-links">
       <a href="#top">Overview</a>
       <a href="#method">Method</a>
-      <a href="#analysis">Visualizations</a>
       <a href="#results">Results</a>
+      <a href="#analysis">Visualizations</a>
       <a href="#real-world">Videos</a>
       <a href="#citation">Cite</a>
     </div>
@@ -191,6 +191,7 @@
               </div>
 
               <div class="eq-pill mono" id="srct-eq"></div>
+              <p class="eq-explanation" id="srct-eq-explanation"></p>
             </div>
 
             <div class="srct-metrics-box">
@@ -276,7 +277,7 @@
           <span class="zoom-hint">Click to zoom</span>
         </button>
         <p class="teaser-caption">
-          <strong>CAPE-VLA Framework (Figure 2).</strong> SRCT structures perturbation exposure across three progressive stages while AC-MCC applies independent Gaussian-kernel correntropy weights to every position <span class="mono">a_t ... a_{t+K}</span> in the predicted action chunk. Compatible with direct regression (Transformer), noise prediction (Diffusion), and velocity prediction (Flow Matching).
+          <strong>CAPE-VLA Framework (Figure 2).</strong> SRCT structures perturbation exposure across three progressive stages. For each predicted action chunk, AC-MCC computes a separate Gaussian-kernel correntropy weight for every action from <span class="mono">a<sub>t</sub></span> through <span class="mono">a<sub>t+K</sub></span>, limiting the influence of an unusually large error at any one step. The method works with direct regression (Transformer), noise prediction (Diffusion), and velocity prediction (Flow Matching).
         </p>
       </div>
     </div>
@@ -502,7 +503,7 @@
     <img class="dialog-img" id="dialog-img" src="" alt="" />
   </dialog>
 
-  <script src="assets/data.js?v=20261213-speed-logo-fix"></script>
-  <script src="assets/app.js?v=20261213-speed-logo-fix"></script>
+  <script src="assets/data.js?v=20261213-nav-formula-copy"></script>
+  <script src="assets/app.js?v=20261213-nav-formula-copy"></script>
 </body>
 </html>
