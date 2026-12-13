@@ -379,8 +379,19 @@
   const rwAccEl = document.getElementById('rw-accordion');
   const rwVideo = document.getElementById('rw-video');
   const rwSpeed = document.getElementById('rw-speed');
-  rwSpeed.addEventListener('change', () => {
-    rwVideo.playbackRate = Number(rwSpeed.value);
+  function applyRwPlaybackSpeed() {
+    const speed = Number(rwSpeed.value);
+    rwVideo.defaultPlaybackRate = speed;
+    rwVideo.playbackRate = speed;
+  }
+  rwSpeed.addEventListener('change', applyRwPlaybackSpeed);
+  rwVideo.addEventListener('loadedmetadata', applyRwPlaybackSpeed);
+  rwVideo.addEventListener('ratechange', () => {
+    const currentRate = Number(rwVideo.playbackRate.toFixed(2));
+    const matchingOption = Array.from(rwSpeed.options).find(
+      (option) => Number(option.value) === currentRate
+    );
+    if (matchingOption) rwSpeed.value = matchingOption.value;
   });
 
   rwAccEl.innerHTML = D.realWorld.tasks
@@ -426,7 +437,7 @@
       rwVideo.height = t.videoHeight;
       rwVideo.src = t.video;
     }
-    rwVideo.playbackRate = Number(rwSpeed.value);
+    applyRwPlaybackSpeed();
     if (play) rwVideo.play().catch(() => {});
   }
 

@@ -2467,7 +2467,7 @@ dialog.img-dialog::backdrop {
 .xjtu-lockup { justify-self:start; }
 .c2a-lockup { justify-self:end; }
 .logo-xjtu { width:56px; height:56px; object-fit:contain; filter:drop-shadow(0 5px 9px rgba(56,20,22,.12)); }
-.logo-c2a { width:68px; height:68px; object-fit:contain; filter:drop-shadow(0 5px 10px rgba(56,20,22,.12)); transition:transform .22s ease; }
+.logo-c2a { width:128px; height:72px; object-fit:contain; filter:drop-shadow(0 5px 10px rgba(56,20,22,.12)); transition:transform .22s ease; }
 .c2a-lockup a:hover .logo-c2a { transform:translateY(-2px); }
 .xjtu-text { display:flex; flex-direction:column; text-align:left; line-height:1.35; color:var(--ink); }
 .xjtu-text strong { font-size:13px; font-weight:700; }
@@ -2491,7 +2491,7 @@ dialog.img-dialog::backdrop {
   .masthead-center { grid-column:1 / -1; grid-row:2; }
   .xjtu-lockup,.c2a-lockup { grid-row:1; }
   .logo-xjtu { width:44px; height:44px; }
-  .logo-c2a { width:52px; height:52px; }
+  .logo-c2a { width:104px; height:59px; }
   .xjtu-text strong { font-size:11px; }
   .xjtu-text span { font-size:10px; }
   .meta-pill { white-space:normal; text-align:center; justify-content:center; font-size:11px; }
@@ -2500,7 +2500,7 @@ dialog.img-dialog::backdrop {
   .brand-masthead { gap:12px 4px; }
   .xjtu-lockup { gap:8px; }
   .logo-xjtu { width:38px; height:38px; }
-  .logo-c2a { width:46px; height:46px; }
+  .logo-c2a { width:88px; height:50px; }
   .xjtu-text strong { max-width:142px; font-size:10px; }
 }
 
