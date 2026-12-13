@@ -118,7 +118,7 @@
     document.getElementById('srct-steps').textContent = st.steps;
     document.getElementById('srct-desc').textContent = st.summary;
     document.getElementById('srct-severity').textContent = st.severity;
-    document.getElementById('srct-eq').textContent = st.equation;
+    document.getElementById('srct-eq').innerHTML = st.equation;
     document.getElementById('srct-clean-tsr').textContent = st.cleanTsr.toFixed(1) + '%';
     document.getElementById('srct-atomic-tsr').textContent = st.atomicTsr.toFixed(1) + '%';
     document.getElementById('srct-atomic-note').textContent = st.atomicNote;
@@ -216,7 +216,7 @@
       fnMse: (e) => (e * e) / (2 * sigma * sigma),
       fnMcc: (e) => 1 - Math.exp(-(e * e) / (2 * sigma * sigma)),
       yTicks: [0, 0.5, 1.0, 1.5],
-      mccLabel: 'AC-MCC ρ_σ(e)',
+      mccLabel: 'AC-MCC ρ(·; σ)',
       mseLabel: 'Scaled MSE'
     });
 
@@ -229,7 +229,7 @@
       fnMse: (e) => e / (sigma * sigma),
       fnMcc: (e) => (e / (sigma * sigma)) * Math.exp(-(e * e) / (2 * sigma * sigma)),
       yTicks: [0, 0.5, 1.0, 1.5],
-      mccLabel: 'AC-MCC ‖∇ρ_σ‖',
+      mccLabel: 'AC-MCC ‖∇ρ(·; σ)‖',
       mseLabel: 'MSE ‖∇L‖'
     });
   }
@@ -378,6 +378,10 @@
   /* ---------- 11. Real-World Rollout Accordion + Paired Chart ---------- */
   const rwAccEl = document.getElementById('rw-accordion');
   const rwVideo = document.getElementById('rw-video');
+  const rwSpeed = document.getElementById('rw-speed');
+  rwSpeed.addEventListener('change', () => {
+    rwVideo.playbackRate = Number(rwSpeed.value);
+  });
 
   rwAccEl.innerHTML = D.realWorld.tasks
       .map((t, i) => {
@@ -422,6 +426,7 @@
       rwVideo.height = t.videoHeight;
       rwVideo.src = t.video;
     }
+    rwVideo.playbackRate = Number(rwSpeed.value);
     if (play) rwVideo.play().catch(() => {});
   }
 

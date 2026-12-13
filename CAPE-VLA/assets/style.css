@@ -1830,7 +1830,7 @@ a {
   min-width: 0;
   min-height: 0;
   display: grid;
-  grid-template-rows: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr) auto;
   place-items: center;
 }
 
@@ -1839,6 +1839,31 @@ a {
   width: min(100%, 320px);
   height: auto;
   border-radius: 12px;
+}
+
+.rw-speed-control {
+  display: inline-flex;
+  align-items: center;
+  justify-self: end;
+  gap: 9px;
+  color: #a1a1a6;
+  font-size: 12px;
+}
+
+.rw-speed-control select {
+  min-width: 76px;
+  padding: 6px 26px 6px 10px;
+  color: #f5f5f7;
+  background: #242428;
+  border: 1px solid #45454b;
+  border-radius: 8px;
+  font: inherit;
+  cursor: pointer;
+}
+
+.rw-speed-control select:focus-visible {
+  outline: 2px solid var(--crimson, #a6192e);
+  outline-offset: 2px;
 }
 
 @media (min-width: 900px) {
@@ -1867,13 +1892,6 @@ a {
   font-size: 13px;
   margin: 10px 0 0;
   line-height: 1.55;
-}
-
-.rw-video-note {
-  grid-column: 1 / -1;
-  margin: -8px 0 0;
-  color: var(--muted);
-  font-size: 13px;
 }
 
 /* Accordion Task List */

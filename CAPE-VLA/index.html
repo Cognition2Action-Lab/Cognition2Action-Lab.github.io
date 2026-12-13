@@ -6,7 +6,7 @@
   <title>CAPE-VLA · Correntropy-Based Progressive Robust Learning for Continuous-Action VLA Models</title>
   <meta name="description" content="CAPE-VLA combines Action-Chunk Maximum Correntropy Criterion (AC-MCC) with Structured Robust Curriculum Training (SRCT) to achieve robust continuous-action VLA policies with zero inference overhead." />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'" />
-  <link rel="stylesheet" href="assets/style.css?v=20261213-crimson" />
+  <link rel="stylesheet" href="assets/style.css?v=20261213-video-speed-math-fix" />
 </head>
 <body>
 
@@ -245,12 +245,12 @@
 
           <div class="mcc-sim-grid">
             <div class="sim-card">
-              <h4>Penalty Landscape · ρ_σ(e) vs. Scaled MSE</h4>
+              <h4>Penalty Landscape · ρ<sub>σ</sub>(e) vs. Scaled MSE</h4>
               <p>Locally quadratic near 0 (Hessian = I/σ²), smoothly saturating to 1 for large residuals.</p>
               <canvas class="sim-canvas" id="canvas-loss" width="520" height="210"></canvas>
             </div>
             <div class="sim-card">
-              <h4>Residual-Space Influence · ‖∇ρ_σ(e)‖ vs. MSE</h4>
+              <h4>Residual-Space Influence · ‖∇ρ<sub>σ</sub>(e)‖ vs. MSE</h4>
               <p>MSE gradients grow unboundedly; AC-MCC peaks at ‖e‖ = σ and redescends to 0 for outliers.</p>
               <canvas class="sim-canvas" id="canvas-grad" width="520" height="210"></canvas>
             </div>
@@ -259,7 +259,7 @@
           <div class="chunk-weights">
             <div style="display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:8px;">
               <div>
-                <h4 style="margin:0; font-size:15px; color:#fff;">Position-Wise Action-Chunk Weighting · exp(−‖r_k‖² / 2Dσ²)</h4>
+                <h4 style="margin:0; font-size:15px; color:#fff;">Position-Wise Action-Chunk Weighting · exp(−‖r<sub>k</sub>‖<sup>2</sup> / 2Dσ<sup>2</sup>)</h4>
                 <p style="margin:3px 0 0; font-size:12.5px; color:var(--dark-muted);">Drag the outlier slider above to inject a localized spike at chunk step <span class="mono">k=4</span>. Nominal steps retain ~1.0 quadratic weight while the spike is automatically attenuated.</p>
               </div>
               <span class="mono" style="font-size:12.5px; color:#fbbf24;" id="spike-weight-note">k=4 weight: 0.056</span>
@@ -404,15 +404,25 @@
               <video id="rw-video" controls muted loop playsinline preload="metadata"
                 width="720" height="778" poster="assets/img/rw_task1_video.jpg"
                 src="assets/video/task1_salt_pepper_low.mp4"
-                aria-labelledby="rw-title rw-badge" aria-describedby="rw-desc rw-video-note">
+                aria-labelledby="rw-title rw-badge" aria-describedby="rw-desc">
                 Your browser does not support embedded video.
               </video>
+              <label class="rw-speed-control" for="rw-speed">
+                <span>Playback speed</span>
+                <select id="rw-speed" aria-label="Video playback speed">
+                  <option value="0.5">0.5×</option>
+                  <option value="0.75">0.75×</option>
+                  <option value="1" selected>1×</option>
+                  <option value="1.25">1.25×</option>
+                  <option value="1.5">1.5×</option>
+                  <option value="2">2×</option>
+                </select>
+              </label>
             </div>
           </div>
         </div>
 
         <div class="rw-accordion" id="rw-accordion"></div>
-        <p class="rw-video-note" id="rw-video-note">For Tasks 1, 2, and 4, the clips visualize low-severity perturbations on recorded robot footage.</p>
       </div>
 
       <!-- Bottom Quantitative Card -->
@@ -492,7 +502,7 @@
     <img class="dialog-img" id="dialog-img" src="" alt="" />
   </dialog>
 
-  <script src="assets/data.js"></script>
-  <script src="assets/app.js"></script>
+  <script src="assets/data.js?v=20261213-video-speed-math-fix"></script>
+  <script src="assets/app.js?v=20261213-video-speed-math-fix"></script>
 </body>
 </html>

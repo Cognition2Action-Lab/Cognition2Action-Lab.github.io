@@ -68,7 +68,7 @@ window.CAPE_DATA = {
       cleanTsr: 93.5,
       atomicTsr: 55.4,
       atomicNote: 'AC-MCC clean-only baseline',
-      equation: 'P_I = δ_id   (p = 0)',
+      equation: 'P<sub>I</sub> = δ<sub>id</sub>   (p = 0)',
       badge: 'Nominal Skill Acquisition'
     },
     {
@@ -84,7 +84,7 @@ window.CAPE_DATA = {
       cleanTsr: 94.4,
       atomicTsr: 79.8,
       atomicNote: 'Single-channel hardening',
-      equation: 'P_{II-1} = P_atomic   (p = 1, q = 0)',
+      equation: 'P<sub>II−1</sub> = P<sub>atomic</sub>   (p = 1, q = 0)',
       badge: 'Single-Channel Robustness'
     },
     {
@@ -100,7 +100,7 @@ window.CAPE_DATA = {
       cleanTsr: 95.2,
       atomicTsr: 86.2,
       atomicNote: 'End of Stage II checkpoint',
-      equation: 'P_{II-2} = 0.9·P_2ch + 0.1·P_3ch   (p = 1, q = 1)',
+      equation: 'P<sub>II−2</sub> = 0.9·P<sub>2ch</sub> + 0.1·P<sub>3ch</sub>   (p = 1, q = 1)',
       badge: 'Multi-Channel Coupling'
     },
     {
@@ -116,7 +116,7 @@ window.CAPE_DATA = {
       cleanTsr: 96.8,
       atomicTsr: 86.0,
       atomicNote: 'Final CAPE-VLA checkpoint · Zero inference overhead',
-      equation: 'P_rec = 0.9·δ_id + 0.1·P_weak',
+      equation: 'P<sub>rec</sub> = 0.9·δ<sub>id</sub> + 0.1·P<sub>weak</sub>',
       badge: 'Final Deployment Policy'
     }
   ],
