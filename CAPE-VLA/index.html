@@ -6,7 +6,7 @@
   <title>CAPE-VLA · Correntropy-Based Progressive Robust Learning for Continuous-Action VLA Models</title>
   <meta name="description" content="CAPE-VLA combines Action-Chunk Maximum Correntropy Criterion (AC-MCC) with Structured Robust Curriculum Training (SRCT) to achieve robust continuous-action VLA policies with zero inference overhead." />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'" />
-  <link rel="stylesheet" href="assets/style.css?v=20261213-nav-formula-copy" />
+  <link rel="stylesheet" href="assets/style.css?v=20261213-speed-top-1to8" />
 </head>
 <body>
 
@@ -393,7 +393,22 @@
       <div class="rw-player reveal">
         <div class="rw-stage">
           <div class="rw-stage-top">
-            <span class="rw-badge" id="rw-badge">Salt &amp; Pepper Noise</span>
+            <div class="rw-stage-tools">
+              <span class="rw-badge" id="rw-badge">Salt &amp; Pepper Noise</span>
+              <label class="rw-speed-control" for="rw-speed">
+                <span>Speed</span>
+                <select id="rw-speed" aria-label="Video playback speed">
+                  <option value="1" selected>1×</option>
+                  <option value="1.25">1.25×</option>
+                  <option value="1.5">1.5×</option>
+                  <option value="2">2×</option>
+                  <option value="3">3×</option>
+                  <option value="4">4×</option>
+                  <option value="6">6×</option>
+                  <option value="8">8×</option>
+                </select>
+              </label>
+            </div>
             <span class="rw-kicker mono">Kinova Gen3 · Qwen-π₀</span>
           </div>
           <div class="rw-stage-content">
@@ -408,17 +423,6 @@
                 aria-labelledby="rw-title rw-badge" aria-describedby="rw-desc">
                 Your browser does not support embedded video.
               </video>
-              <label class="rw-speed-control" for="rw-speed">
-                <span>Playback speed</span>
-                <select id="rw-speed" aria-label="Video playback speed">
-                  <option value="0.5">0.5×</option>
-                  <option value="0.75">0.75×</option>
-                  <option value="1" selected>1×</option>
-                  <option value="1.25">1.25×</option>
-                  <option value="1.5">1.5×</option>
-                  <option value="2">2×</option>
-                </select>
-              </label>
             </div>
           </div>
         </div>

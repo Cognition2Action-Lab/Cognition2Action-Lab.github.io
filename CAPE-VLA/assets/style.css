@@ -1809,6 +1809,13 @@ a {
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
+.rw-stage-tools {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
 .rw-badge {
   display: inline-flex;
   align-items: center;
@@ -1845,7 +1852,7 @@ a {
   min-width: 0;
   min-height: 0;
   display: grid;
-  grid-template-rows: minmax(0, 1fr) auto;
+  grid-template-rows: minmax(0, 1fr);
   place-items: center;
 }
 
@@ -1859,26 +1866,36 @@ a {
 .rw-speed-control {
   display: inline-flex;
   align-items: center;
-  justify-self: end;
-  gap: 9px;
-  color: #a1a1a6;
-  font-size: 12px;
+  gap: 7px;
+  color: #c4c4ca;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
 .rw-speed-control select {
-  min-width: 76px;
-  padding: 6px 26px 6px 10px;
+  min-width: 68px;
+  padding: 5px 22px 5px 9px;
   color: #f5f5f7;
-  background: #242428;
-  border: 1px solid #45454b;
-  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
   font: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0;
   cursor: pointer;
 }
 
 .rw-speed-control select:focus-visible {
   outline: 2px solid var(--crimson, #a6192e);
   outline-offset: 2px;
+}
+
+.rw-speed-control option {
+  color: #171719;
+  background: #ffffff;
 }
 
 @media (min-width: 900px) {
